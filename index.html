@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeProfile AI - Unified Analytics & Learning Mentor</title>
+  <!-- SEO & Description -->
+  <meta name="description" content="Aggregate coding profiles from LeetCode, Codeforces, GitHub, and more. Get AI-driven insights, interview readiness scoring, and custom roadmap plans.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Blobs for Visual Aesthetics -->
+  <div class="bg-glow blob-1"></div>
+  <div class="bg-glow blob-2"></div>
+  <div class="bg-glow blob-3"></div>
+
+  <!-- Notification Banner -->
+  <div id="toast-notification" class="toast hidden">
+    <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Profiles updated successfully!</span>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">
+          <i class="fa-solid fa-bolt-lightning"></i>
+        </div>
+        <span class="logo-text">CodeProfile <span class="text-accent">AI</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-view="dashboard">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-view="analytics">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Advanced Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-view="ai-features">
+              <i class="fa-solid fa-brain"></i>
+              <span>AI Insights</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-view="company-prep">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>Company Prep</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-view="mentor-chat">
+              <i class="fa-solid fa-comment-dots"></i>
+              <span>AI Chat Mentor</span>
+              <span class="badge-live">Live</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="topbar">
+        <div class="page-title-section">
+          <h1 id="view-title">Dashboard Overview</h1>
+          <p class="view-subtitle" id="view-subtitle">Unified metrics and platform profile sync</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="streak-badge">
+            <i class="fa-solid fa-fire text-orange"></i>
+            <span id="header-streak">0 Day Streak</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="content-body">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active">
+          <!-- Connection form -->
+          <div class="dashboard-grid grid-span-3">
+            <div class="card glass-panel profile-connector-card">
+              <div class="card-header">
+                <h3>Connect Coding Profiles</h3>
+                <p>Enter your usernames to synchronize statistics in real-time.</p>
+              </div>
+              <div class="profile-inputs-grid">
+                <div class="input-group">
+                  <span class="input-icon icon-leetcode"><i class="fa-solid fa-code"></i></span>
+                  <input type="text" id="input-leetcode" placeholder="LeetCode Username" value="">
+                </div>
+                <div class="input-group">
+                  <span class="input-icon icon-github"><i class="fa-brands fa-github"></i></span>
+                  <input type="text" id="input-github" placeholder="GitHub Username" value="">
+                </div>
+                <div class="input-group">
+                  <span class="input-icon icon-codeforces"><i class="fa-solid fa-award"></i></span>
+                  <input type="text" id="input-codeforces" placeholder="Codeforces Username" value="">
+                </div>
+                <div class="input-group">
+                  <span class="input-icon icon-codechef"><i class="fa-solid fa-utensils"></i></span>
+                  <input type="text" id="input-codechef" placeholder="CodeChef Username" value="">
+                </div>
+                <div class="input-group">
+                  <span class="input-icon icon-gfg"><i class="fa-solid fa-graduation-cap"></i></span>
+                  <input type="text" id="input-gfg" placeholder="GeeksforGeeks Username" value="">
+                </div>
+              </div>
+              <div class="connector-actions">
+                <button id="btn-connect-profiles" class="btn btn-primary">
+                  <i class="fa-solid fa-arrows-rotate"></i> Synchronize Accounts
+                </button>
+                <span id="sync-status" class="sync-status text-muted"><i class="fa-solid fa-circle-check text-success"></i> Synchronized</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Summary Grid -->
+          <div class="stats-summary-grid">
+            <div class="card glass-panel stat-card">
+              <div class="stat-icon-wrapper text-teal bg-teal-alpha">
+                <i class="fa-solid fa-hashtag"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Total Solved</span>
+                <h2 class="stat-value counter" id="stat-solved">0</h2>
+                <span class="stat-trend text-success" id="trend-solved"></span>
+              </div>
+            </div>
+            
+            <div class="card glass-panel stat-card">
+              <div class="stat-icon-wrapper text-purple bg-purple-alpha">
+                <i class="fa-solid fa-ranking-star"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Max Contest Rating</span>
+                <h2 class="stat-value counter" id="stat-max-rating">0</h2>
+                <span class="stat-trend text-purple" id="trend-rating"></span>
+              </div>
+            </div>
+
+            <div class="card glass-panel stat-card">
+              <div class="stat-icon-wrapper text-emerald bg-emerald-alpha">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Acceptance Rate</span>
+                <h2 class="stat-value" id="stat-acceptance">0%</h2>
+                <span class="stat-trend text-success" id="trend-acceptance"></span>
+              </div>
+            </div>
+
+            <div class="card glass-panel stat-card">
+              <div class="stat-icon-wrapper text-orange bg-orange-alpha">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Active Days</span>
+                <h2 class="stat-value counter" id="stat-active-days">0</h2>
+                <span class="stat-trend text-orange">Past 365 Days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Analytics Row -->
+          <div class="dashboard-analytics-row">
+            <!-- Github Heatmap -->
+            <div class="card glass-panel heatmap-card">
+              <div class="card-header justify-between">
+                <h3><i class="fa-regular fa-calendar-check text-teal"></i> Consistency Heatmap</h3>
+                <div class="heatmap-legend">
+                  <span>Less</span>
+                  <div class="legend-color level-0"></div>
+                  <div class="legend-color level-1"></div>
+                  <div class="legend-color level-2"></div>
+                  <div class="legend-color level-3"></div>
+                  <div class="legend-color level-4"></div>
+                  <span>More</span>
+                </div>
+              </div>
+              <div class="heatmap-scroll-container">
+                <div class="heatmap-grid" id="consistency-heatmap">
+                  <!-- Generating squares in app.js -->
+                </div>
+              </div>
+              <div class="heatmap-footer">
+                <p id="heatmap-streak-msg"><i class="fa-solid fa-fire text-orange"></i> Current Streak: 18 Days | Longest Streak: 34 Days</p>
+              </div>
+            </div>
+
+            <!-- Side Pie Chart / Breakdown -->
+            <div class="card glass-panel chart-donut-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-chart-bar text-purple"></i> Difficulty Breakdown</h3>
+              </div>
+              <div class="difficulty-linear-container" style="padding: 1rem 0;">
+                <div class="linear-stat-row" style="margin-bottom: 1rem;">
+                  <div class="linear-stat-header" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><span class="dot bg-success" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--success-emerald); margin-right: 5px;"></span> Easy</span>
+                    <span class="val font-mono text-bold" id="linear-lbl-easy">0</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                    <div class="progress-bar-fill bg-success" id="linear-bar-easy" style="width: 0%; height: 100%; background: var(--success-emerald); transition: width 1s ease-out;"></div>
+                  </div>
+                </div>
+                
+                <div class="linear-stat-row" style="margin-bottom: 1rem;">
+                  <div class="linear-stat-header" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><span class="dot bg-warning" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); margin-right: 5px;"></span> Medium</span>
+                    <span class="val font-mono text-bold" id="linear-lbl-medium">0</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                    <div class="progress-bar-fill bg-warning" id="linear-bar-medium" style="width: 0%; height: 100%; background: var(--amber); transition: width 1s ease-out;"></div>
+                  </div>
+                </div>
+
+                <div class="linear-stat-row" style="margin-bottom: 1rem;">
+                  <div class="linear-stat-header" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><span class="dot bg-danger" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); margin-right: 5px;"></span> Hard</span>
+                    <span class="val font-mono text-bold" id="linear-lbl-hard">0</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                    <div class="progress-bar-fill bg-danger" id="linear-bar-hard" style="width: 0%; height: 100%; background: var(--crimson); transition: width 1s ease-out;"></div>
+                  </div>
+                </div>
+                
+                <div class="linear-stat-total text-center" style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                  <span class="text-muted text-sm">Total Solved:</span>
+                  <span class="font-mono text-lg text-bold text-accent" id="linear-lbl-total" style="font-size: 1.5rem; margin-left: 0.5rem;">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Platform Breakdown cards -->
+          <div class="platform-cards-row" id="platform-cards-container">
+            <!-- Dynamic platforms loaded in JS -->
+          </div>
+        </section>
+
+
+        <!-- 2. ADVANCED ANALYTICS VIEW -->
+        <section id="view-analytics" class="view-panel">
+          <div class="analytics-layout-grid">
+            <!-- Left Side: Platform Rating Curves -->
+            <div class="card glass-panel main-chart-card">
+              <div class="card-header justify-between">
+                <div>
+                  <h3><i class="fa-solid fa-chart-line text-cyan"></i> Contest Rating Progress</h3>
+                  <p>Aggregated rating progress curves for competitive platforms.</p>
+                </div>
+              </div>
+              <div class="rating-linear-wrapper" style="padding: 1rem 1.5rem; margin-top: 1rem;">
+                <!-- Codeforces Rating Bar -->
+                <div class="rating-row" style="margin-bottom: 1.5rem;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><i class="fa-solid fa-award" style="color: var(--codeforces); margin-right: 5px;"></i> Codeforces</span>
+                    <span class="val font-mono text-bold" id="adv-rating-lbl-cf">Unrated</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden;">
+                    <div class="progress-bar-fill" id="adv-rating-bar-cf" style="width: 0%; height: 100%; background: var(--codeforces); transition: width 1s ease-out;"></div>
+                  </div>
+                  <div class="text-xs text-muted" style="text-align: right; margin-top: 4px;">Grandmaster: 2400+</div>
+                </div>
+
+                <!-- LeetCode Rating Bar -->
+                <div class="rating-row" style="margin-bottom: 1.5rem;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><i class="fa-solid fa-code" style="color: var(--leetcode); margin-right: 5px;"></i> LeetCode</span>
+                    <span class="val font-mono text-bold" id="adv-rating-lbl-lc">Unrated</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden;">
+                    <div class="progress-bar-fill" id="adv-rating-bar-lc" style="width: 0%; height: 100%; background: var(--leetcode); transition: width 1s ease-out;"></div>
+                  </div>
+                  <div class="text-xs text-muted" style="text-align: right; margin-top: 4px;">Guardian: 2150+</div>
+                </div>
+
+                <!-- CodeChef Rating Bar -->
+                <div class="rating-row" style="margin-bottom: 1.5rem;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span class="lbl"><i class="fa-solid fa-utensils" style="color: var(--codechef); margin-right: 5px;"></i> CodeChef</span>
+                    <span class="val font-mono text-bold" id="adv-rating-lbl-cc">Unrated</span>
+                  </div>
+                  <div class="progress-bar-bg" style="height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden;">
+                    <div class="progress-bar-fill" id="adv-rating-bar-cc" style="width: 0%; height: 100%; background: var(--codechef); transition: width 1s ease-out;"></div>
+                  </div>
+                  <div class="text-xs text-muted" style="text-align: right; margin-top: 4px;">7 Star: 2500+</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Analysis -->
+            <div class="card glass-panel topic-analysis-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-chart-column text-purple"></i> Topic Proficiency Analysis</h3>
+              </div>
+              <div class="topic-bars-container" id="topic-bars-list">
+                <!-- Generating bars with percentage scores dynamically -->
+              </div>
+              <div class="topic-insights-alert alert-box-info">
+                <i class="fa-solid fa-circle-exclamation text-teal"></i>
+                <p>AI Alert: Graph Theory and Dynamic Programming show less than 30% proficiency. Focus on these to improve contest rating.</p>
+              </div>
+            </div>
+
+            <!-- Contest Log and Platforms stats comparison table -->
+            <div class="card glass-panel analytics-table-card grid-span-2">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-clock-rotate-left text-emerald"></i> Recent Contest History</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Contest Name</th>
+                      <th>Rank</th>
+                      <th>Rating Change</th>
+                      <th>New Rating</th>
+                      <th>Performance Category</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contest-table-body">
+                    <!-- Loaded dynamically in app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 3. AI INSIGHTS VIEW -->
+        <section id="view-ai-features" class="view-panel">
+          <div class="ai-features-grid">
+            <!-- AI Performance Review Report -->
+            <div class="card glass-panel ai-report-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-robot text-teal"></i> AI Performance Review</h3>
+                <span class="badge badge-accent"><i class="fa-solid fa-sparkles"></i> AI Generated</span>
+              </div>
+              <div class="ai-report-body markdown-content" id="ai-performance-text">
+                <!-- Custom text based on status -->
+              </div>
+              <div class="ai-report-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-regenerate-review"><i class="fa-solid fa-arrows-rotate"></i> Refresh Analysis</button>
+              </div>
+            </div>
+
+            <!-- Interview Readiness Scorecard -->
+            <div class="card glass-panel interview-readiness-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-bullseye text-orange"></i> Interview Readiness Score</h3>
+              </div>
+              <div class="readiness-gauge-wrapper" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem;">
+                <div class="readiness-gauge" style="display: flex; justify-content: center; width: 100%;">
+                  <svg width="150" height="150" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="none"></circle>
+                    <circle id="readiness-stroke" cx="50" cy="50" r="42" stroke="var(--teal)" stroke-width="8" fill="none" stroke-dasharray="263.8" stroke-dashoffset="263.8" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+                    <text x="50" y="55" class="gauge-number" text-anchor="middle" id="readiness-score-text">0%</text>
+                  </svg>
+                </div>
+                <div class="readiness-company-ratings" style="width: 100%; margin-top: 1.5rem;">
+                  <h4 style="margin-bottom: 1rem;">Target Company Matches</h4>
+                  <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
+                    <span class="company-name"><i class="fa-brands fa-google text-red"></i> Google</span>
+                    <div class="company-stars" id="stars-google">
+                      <!-- Stars injected via JS -->
+                    </div>
+                  </div>
+                  <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
+                    <span class="company-name"><i class="fa-brands fa-amazon text-orange"></i> Amazon</span>
+                    <div class="company-stars" id="stars-amazon">
+                      <!-- Stars injected via JS -->
+                    </div>
+                  </div>
+                  <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
+                    <span class="company-name"><i class="fa-brands fa-microsoft text-blue"></i> Microsoft</span>
+                    <div class="company-stars" id="stars-microsoft">
+                      <!-- Stars injected via JS -->
+                    </div>
+                  </div>
+                  <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
+                    <span class="company-name"><i class="fa-solid fa-building text-success"></i> Service Companies</span>
+                    <div class="company-stars" id="stars-tcs">
+                      <!-- Stars injected via JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daily Practice Generator -->
+            <div class="card glass-panel daily-practice-card">
+              <div class="card-header justify-between">
+                <h3><i class="fa-solid fa-clipboard-list text-purple"></i> Daily Practice Problems</h3>
+                <span class="text-accent font-mono text-xs">Generated for Today</span>
+              </div>
+              <div class="practice-list" id="practice-problems-list">
+                <!-- Dynamic checkable tasks here -->
+              </div>
+              <div class="practice-footer">
+                <span class="progress-label" id="practice-progress-lbl">Completed: 0/5</span>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="practice-progress-bar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </section>
+
+
+        <!-- 4. COMPANY PREP ROADMAP VIEW -->
+        <section id="view-company-prep" class="view-panel">
+          <div class="company-prep-layout">
+            <!-- Left Side: Company Selector Card -->
+            <div class="card glass-panel company-selector-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-building-user text-cyan"></i> Target Company Roadmap</h3>
+                <p>Select your dream company to compile a personalized prep timeline.</p>
+              </div>
+              <div class="company-selector-grid">
+                <button class="company-pill active" data-company="google">
+                  <i class="fa-brands fa-google font-logo"></i> Google
+                </button>
+                <button class="company-pill" data-company="amazon">
+                  <i class="fa-brands fa-amazon font-logo"></i> Amazon
+                </button>
+                <button class="company-pill" data-company="microsoft">
+                  <i class="fa-brands fa-microsoft font-logo"></i> Microsoft
+                </button>
+                <button class="company-pill" data-company="flipkart">
+                  <i class="fa-solid fa-bag-shopping text-blue"></i> Flipkart
+                </button>
+                <button class="company-pill" data-company="adobe">
+                  <i class="fa-solid fa-pencil text-red"></i> Adobe
+                </button>
+                <button class="company-pill" data-company="atlassian">
+                  <i class="fa-brands fa-atlassian text-indigo"></i> Atlassian
+                </button>
+              </div>
+              <div class="company-meta-card">
+                <h4 id="comp-meta-name">Google Placement Prep</h4>
+                <p id="comp-meta-desc">Google placements focus heavily on advanced data structures, graph search algorithms (BFS/DFS/A*), dynamic programming, and systems thinking. Minimum rating expectations: LeetCode ~1900, Codeforces Specialist+.</p>
+                <div class="meta-row">
+                  <span>Difficulty:</span>
+                  <span class="badge badge-danger">Hard</span>
+                </div>
+                <div class="meta-row">
+                  <span>DSA weightage:</span>
+                  <span class="badge badge-accent">90%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Vertical Timeline Roadmap -->
+            <div class="card glass-panel company-roadmap-card">
+              <div class="card-header justify-between">
+                <h3><i class="fa-solid fa-route text-purple"></i> Custom Learning Plan</h3>
+                <div class="roadmap-stats">
+                  <span id="roadmap-completion-lbl">0/4 Weeks Completed</span>
+                </div>
+              </div>
+              <div class="roadmap-timeline" id="company-roadmap-timeline">
+                <!-- Dynamically populated timelines for each week in app.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 5. AI CHAT MENTOR VIEW -->
+        <section id="view-mentor-chat" class="view-panel">
+          <div class="chat-mentor-layout">
+            <!-- Left Side Panel: Quick Advice Cards -->
+            <div class="chat-history-sidebar">
+              <div class="card glass-panel chat-help-card">
+                <div class="card-header">
+                  <h4><i class="fa-solid fa-circle-question text-teal"></i> Suggested Questions</h4>
+                </div>
+                <div class="chat-prompts-list">
+                  <button class="chat-prompt-btn" data-query="What should I learn next to improve my contest rating?">
+                    <i class="fa-solid fa-lightbulb text-teal"></i> What should I learn next?
+                  </button>
+                  <button class="chat-prompt-btn" data-query="Can you explain why my Codeforces contest rating is decreasing?">
+                    <i class="fa-solid fa-arrow-trend-down text-danger"></i> Why is my rating decreasing?
+                  </button>
+                  <button class="chat-prompt-btn" data-query="Recommend 5 LeetCode medium questions on graphs.">
+                    <i class="fa-solid fa-layer-group text-purple"></i> Recommend Graph questions
+                  </button>
+                  <button class="chat-prompt-btn" data-query="How do I prepare for a Google software engineer intern interview?">
+                    <i class="fa-brands fa-google text-yellow"></i> Google intern prep guide
+                  </button>
+                  <button class="chat-prompt-btn" data-query="Generate today's practice plan according to my weak spots.">
+                    <i class="fa-solid fa-calendar-day text-success"></i> Today's practice plan
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Mentor Bio Card -->
+              <div class="card glass-panel mentor-bio-card">
+                <div class="mentor-avatar-glow">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <h4>CodeProfile AI Mentor</h4>
+                <p>Personalized coding coach powered by GPT-4 and RAG. Fully syncs with your solved categories, rankings, and active coding streaks.</p>
+                <div class="mentor-badge-list">
+                  <span class="badge badge-accent">LangChain Connected</span>
+                  <span class="badge badge-success">RAG Pipeline Active</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side Panel: Main Chat Conversation -->
+            <div class="card glass-panel chat-main-card">
+              <div class="chat-messages-container" id="chat-messages-box">
+                <!-- Initial greeting loaded in JS -->
+              </div>
+              <div class="chat-input-area">
+                <div class="typing-indicator hidden" id="chat-typing-indicator">
+                  <span></span><span></span><span></span>
+                  <span class="text-xs text-muted">AI Mentor is analyzing your profiles...</span>
+                </div>
+                <div class="chat-form">
+                  <input type="text" id="chat-input-field" placeholder="Ask your AI Mentor anything about your placement preparation..." autocomplete="off">
+                  <button id="btn-chat-send" class="btn btn-primary btn-icon">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
