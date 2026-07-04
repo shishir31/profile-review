@@ -10,17 +10,13 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
-// Backend State
 let currentState = { ...STATE };
 
-// --- API Endpoints ---
 
-// Get current state
 app.get('/api/state', (req, res) => {
   res.json(currentState);
 });
 
-// Sync profile (mock)
 app.post('/api/sync', async (req, res) => {
   const { leetcode, github, codeforces, codechef, gfg } = req.body;
   if (!leetcode && !github && !codeforces && !codechef && !gfg) {
@@ -36,12 +32,10 @@ app.post('/api/sync', async (req, res) => {
   customData.chefUser = codechef || '';
   customData.gfgUser = gfg || '';
 
-  // Base state for live data
   customData.solved = { total: 0, easy: 0, medium: 0, hard: 0 };
   customData.ratings = { leetcode: 0, codeforces: 0, codechef: 0 };
   customData.activeDays = 0;
 
-  // FETCH LEETCODE DATA
   if (leetcode) {
     try {
       const lcQuery = `
@@ -78,19 +72,16 @@ app.post('/api/sync', async (req, res) => {
            customData.leetcodeAcceptanceRate = ((acAll / totalAll) * 100).toFixed(1);
         }
         
-        // Stats
         if (lcData.data.matchedUser.userCalendar) {
            customData.activeDays = lcData.data.matchedUser.userCalendar.totalActiveDays || 0;
            customData.leetcodeStreak = lcData.data.matchedUser.userCalendar.streak || 0;
            customData.submissionCalendar = lcData.data.matchedUser.userCalendar.submissionCalendar;
         }
 
-        // Contest Rating
         if (lcData.data.userContestRanking) {
            customData.ratings.leetcode = Math.floor(lcData.data.userContestRanking.rating) || 0;
         }
 
-        // Add metrics for frontend cards
         const lcPlatform = customData.platforms.find(p => p.id === 'leetcode');
         if (lcPlatform) {
           lcPlatform.user = leetcode;
@@ -102,7 +93,6 @@ app.post('/api/sync', async (req, res) => {
     } catch(e) { console.error('LeetCode fetch error:', e); }
   }
 
-  // FETCH CODEFORCES DATA
   if (codeforces) {
     try {
       const cfRes = await fetch(`https://codeforces.com/api/user.info?handles=${codeforces}`);
@@ -135,7 +125,6 @@ app.post('/api/sync', async (req, res) => {
     } catch(e) { console.error('Codeforces fetch error:', e); }
   }
 
-  // FETCH GITHUB DATA
   if (github) {
     try {
       const ghRes = await fetch(`https://api.github.com/users/${github}`, {
@@ -155,7 +144,6 @@ app.post('/api/sync', async (req, res) => {
     } catch(e) { console.error('GitHub fetch error:', e); }
   }
 
-  // FETCH CODECHEF DATA (Mock since no public API exists)
   if (codechef) {
     customData.solved.total += 120;
     customData.ratings.codechef = 1650;
@@ -167,7 +155,6 @@ app.post('/api/sync', async (req, res) => {
     }
   }
 
-  // FETCH GFG DATA (Mock since no public API exists)
   if (gfg) {
     customData.solved.total += 85;
     const gfgPlatform = customData.platforms.find(p => p.id === 'gfg');
@@ -177,7 +164,6 @@ app.post('/api/sync', async (req, res) => {
     }
   }
 
-  // Update CURRENT STATE
   currentState.connected = true;
   currentState.username = customData.username;
   customData.streak = customData.leetcodeStreak || 0;
@@ -190,7 +176,6 @@ app.post('/api/sync', async (req, res) => {
   currentState.acceptanceRate = customData.acceptanceRate;
   currentState.submissionCalendar = customData.submissionCalendar || null;
   
-  // Dynamically estimate topics solved based on total solved to populate the radar chart
   if (customData.solved.total > 0) {
     const total = customData.solved.total;
     customData.topicsSolved = [
@@ -211,7 +196,6 @@ app.post('/api/sync', async (req, res) => {
   return res.json({ success: true, data: customData });
 });
 
-// Load demo data
 app.post('/api/load-demo', (req, res) => {
   currentState.connected = true;
   currentState.username = DEMO_DATA.username;
@@ -227,7 +211,6 @@ app.post('/api/load-demo', (req, res) => {
   res.json({ success: true, data: DEMO_DATA });
 });
 
-// Get company roadmaps
 app.get('/api/roadmaps/:company', (req, res) => {
   const company = req.params.company;
   const roadmap = COMPANY_ROADMAPS[company];
@@ -239,7 +222,6 @@ app.get('/api/roadmaps/:company', (req, res) => {
   }
 });
 
-// Chat API
 app.post('/api/chat', (req, res) => {
   const { message } = req.body;
   const lowerMsg = message.toLowerCase();
@@ -258,13 +240,11 @@ app.post('/api/chat', (req, res) => {
     responseText = CHAT_RESPONSES.practice;
   }
 
-  // Simulate network delay
   setTimeout(() => {
     res.json({ success: true, response: responseText });
   }, 800);
 });
 
-// Generate performance review
 app.post('/api/insights/regenerate', (req, res) => {
   let review = "";
   if (!currentState.connected) {

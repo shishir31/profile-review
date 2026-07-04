@@ -16,7 +16,6 @@ load_dotenv()
 
 app = FastAPI(title="CodeProfile AI Mentor Service")
 
-# Allow CORS for the frontend port
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -25,7 +24,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize LLM
 llm = None
 if os.getenv("GEMINI_API_KEY"):
     llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0.7)
@@ -34,7 +32,6 @@ elif os.getenv("GROQ_API_KEY"):
 else:
     print("WARNING: Neither GEMINI_API_KEY nor GROQ_API_KEY found in environment variables.")
 
-# In-memory chat history mapping session ID -> ChatMessageHistory
 chat_histories = {}
 
 def get_session_history(session_id: str) -> ChatMessageHistory:
@@ -42,7 +39,6 @@ def get_session_history(session_id: str) -> ChatMessageHistory:
         chat_histories[session_id] = ChatMessageHistory()
     return chat_histories[session_id]
 
-# Chat Prompt
 system_prompt = """You are a CodeProfile AI Mentor. You analyze user's coding stats and provide personalized advice for placement preparation.
 Be concise, practical, and highly motivating. Use markdown for code and formatting.
 If the user asks about a specific company, recommend data structures relevant to them.
@@ -75,7 +71,6 @@ async def chat_endpoint(req: ChatRequest):
     try:
         chain = prompt | llm
         
-        # Extract stats to string
         stats = req.stats or {}
         solved = stats.get('solved', {})
         total_solved = solved.get('total', 0)

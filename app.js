@@ -2,7 +2,6 @@
    CodeProfile AI - Interactive Frontend Controller
    ========================================== */
 
-// App State Management
 const STATE = {
   connected: false,
   username: 'Aspirant Coding',
@@ -49,7 +48,6 @@ const STATE = {
   ]
 };
 
-// Demo/Sample Profile Data database
 const DEMO_DATA = {
   username: 'Siddharth Sharma',
   leetcodeUser: 'sid_leetcode',
@@ -96,7 +94,6 @@ const DEMO_DATA = {
   ]
 };
 
-// Empty/Initial State database
 const INITIAL_DATA = {
   username: 'Aspirant Coding',
   leetcodeUser: '',
@@ -128,7 +125,6 @@ const INITIAL_DATA = {
   ]
 };
 
-// Company Roadmaps Database
 const COMPANY_ROADMAPS = {
   google: [
     {
@@ -258,7 +254,6 @@ const COMPANY_ROADMAPS = {
   ]
 };
 
-// Preset Chat Mentor Responses database
 const CHAT_RESPONSES = {
   next: `Based on your unified profiles, your next logical coding steps are:
 1. **Bridge the Graph Deficit**: Since your Graph proficiency is at **28%**, solve 5 basic BFS/DFS questions. Start with *LeetCode 200: Number of Islands*.
@@ -295,13 +290,11 @@ Check off these problems in the **Daily Practice Problems** dashboard card in th
 };
 
 
-// --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initConsistencyHeatmap();
   loadData(INITIAL_DATA, false); // Load empty state by default
   
-  // Set Event Listeners
   document.getElementById('btn-connect-profiles').addEventListener('click', handleProfileSync);
   document.getElementById('btn-regenerate-review').addEventListener('click', refreshAIReview);
   document.getElementById('btn-chat-send').addEventListener('click', handleChatSubmit);
@@ -309,7 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Enter') handleChatSubmit();
   });
 
-  // Prompt buttons in chat
   document.querySelectorAll('.chat-prompt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const query = btn.getAttribute('data-query');
@@ -318,7 +310,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Company selection selector
   document.querySelectorAll('.company-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.company-pill').forEach(p => p.classList.remove('active'));
@@ -329,14 +320,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Init chart toggles
   setupChartToggles();
 
-  // Send Initial chat greeting
   sendMentorGreeting();
 });
 
-// --- NAVIGATION & ROUTER ---
 function initNavigation() {
   const navItems = document.querySelectorAll('.nav-item');
   const viewPanels = document.querySelectorAll('.view-panel');
@@ -358,7 +346,6 @@ function initNavigation() {
         }
       });
 
-      // Update Top Bar titles
       if (view === 'dashboard') {
         viewTitle.textContent = "Dashboard Overview";
         viewSubtitle.textContent = "Unified metrics and platform profile sync";
@@ -391,22 +378,18 @@ function initNavigation() {
   });
 }
 
-// --- DATA INITIALIZER & LOADERS ---
 function loadData(source, animate = true) {
-  // Sync names and profiles
   const sidebarUsername = document.getElementById('sidebar-username');
   if (sidebarUsername) sidebarUsername.textContent = source.username;
   const sidebarUserLevel = document.getElementById('sidebar-user-level');
   if (sidebarUserLevel) sidebarUserLevel.textContent = STATE.connected ? "Premium Coding Member" : "Guest Account";
   
-  // Set Input values
   document.getElementById('input-leetcode').value = source.leetcodeUser;
   document.getElementById('input-codeforces').value = source.cfUser;
   document.getElementById('input-codechef').value = source.chefUser;
   document.getElementById('input-github').value = source.githubUser;
   document.getElementById('input-gfg').value = source.gfgUser;
 
-  // Set Local State
   STATE.username = source.username;
   STATE.solved = { ...source.solved };
   STATE.ratings = { ...source.ratings };
@@ -420,7 +403,6 @@ function loadData(source, animate = true) {
   }
   document.getElementById('header-streak').textContent = `${STATE.streak} Day Streak`;
 
-  // Update real mock analytics text
   const elTrendSolved = document.getElementById('trend-solved');
   if (elTrendSolved) elTrendSolved.innerHTML = STATE.connected ? `<i class="fa-solid fa-arrow-up-long"></i> Live Sync` : ``;
   
@@ -433,7 +415,6 @@ function loadData(source, animate = true) {
   const elTrendAcc = document.getElementById('trend-acceptance');
   if (elTrendAcc) elTrendAcc.innerHTML = STATE.connected ? `<i class="fa-solid fa-arrow-up-long"></i> Active Now` : ``;
 
-  // Render stats counters
   if (animate) {
     triggerCountAnimations();
   } else {
@@ -443,12 +424,10 @@ function loadData(source, animate = true) {
     document.getElementById('stat-active-days').textContent = source.activeDays;
   }
 
-  // Draw Heatmap and Charts
   updateHeatmapGlow(STATE.connected);
   drawLinearChart();
   renderPlatformCards(source.platforms);
   
-  // Trigger AI to generate background insights
   if (STATE.connected) {
     fetchAIDynamicInsights();
   }
@@ -516,7 +495,6 @@ async function handleProfileSync() {
   }
 }
 
-// --- COUNT UP ANIMATIONS ---
 function triggerCountAnimations() {
   animateCounter('stat-solved', STATE.solved.total, 1000);
   
@@ -524,7 +502,6 @@ function triggerCountAnimations() {
   animateCounter('stat-max-rating', maxRating, 1200);
   animateCounter('stat-active-days', STATE.activeDays, 1000);
 
-  // Animate acceptance percentage decimal
   let start = 0;
   const end = parseFloat(STATE.acceptanceRate) || 0;
   const duration = 1000;
@@ -569,19 +546,16 @@ function animateCounter(id, target, duration) {
   }, 16);
 }
 
-// --- CONSISTENCY HEATMAP GENERATOR ---
 function initConsistencyHeatmap() {
   const container = document.getElementById('consistency-heatmap');
   if (!container) return;
   container.innerHTML = '';
 
-  // Generate 52 weeks * 7 days grid squares
   const totalSquares = 53 * 7;
   for (let i = 0; i < totalSquares; i++) {
     const square = document.createElement('div');
     square.classList.add('heatmap-square', 'level-0');
     
-    // Add tooltip info
     const date = new Date();
     date.setDate(date.getDate() - (totalSquares - i));
     const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -637,15 +611,12 @@ function updateHeatmapGlow(isConnected) {
   });
 }
 
-// --- SVG DIFFICULTY DONUT CHART ---
-// --- LINEAR DIFFICULTY CHART ---
 function drawLinearChart() {
   const total = STATE.solved.total;
   const easy = STATE.solved.easy;
   const medium = STATE.solved.medium;
   const hard = STATE.solved.hard;
 
-  // Mount HTML Elements
   const elTotal = document.getElementById('linear-lbl-total');
   const elEasyLbl = document.getElementById('linear-lbl-easy');
   const elMedLbl = document.getElementById('linear-lbl-medium');
@@ -657,13 +628,11 @@ function drawLinearChart() {
 
   if (!elTotal) return;
 
-  // Set Labels
   elEasyLbl.textContent = easy;
   elMedLbl.textContent = medium;
   elHardLbl.textContent = hard;
   elTotal.textContent = total;
 
-  // If no stats connected
   if (total === 0) {
     barEasy.style.width = '0%';
     barMed.style.width = '0%';
@@ -671,15 +640,11 @@ function drawLinearChart() {
     return;
   }
 
-  // Calculate percentages based on maximum (so the largest bar is full width, or just based on total to show relative proportion)
-  // Typically linear difficulty bars on Leetcode show percentage relative to total solved for that difficulty, 
-  // but showing it as a percentage of `total` works well too. Let's just scale the maximum to 100% for better visual.
   const maxSolved = Math.max(easy, medium, hard, 1);
   const pctEasy = (easy / maxSolved) * 100;
   const pctMed = (medium / maxSolved) * 100;
   const pctHard = (hard / maxSolved) * 100;
 
-  // Animate bars
   setTimeout(() => {
     barEasy.style.width = `${pctEasy}%`;
     barMed.style.width = `${pctMed}%`;
@@ -687,7 +652,6 @@ function drawLinearChart() {
   }, 100);
 }
 
-// --- PLATFORM CARDS RENDERER ---
 function renderPlatformCards(platforms) {
   const container = document.getElementById('platform-cards-container');
   if (!container) return;
@@ -720,7 +684,6 @@ function renderPlatformCards(platforms) {
   });
 }
 
-// --- CONTEST HISTORY TABLE RENDERER ---
 function renderContestHistory(contests) {
   const tbody = document.getElementById('contest-table-body');
   if (!tbody) return;
@@ -752,7 +715,6 @@ function renderContestHistory(contests) {
   });
 }
 
-// --- LINEAR RATING DRAW ---
 function drawLinearRatings() {
   const lblCF = document.getElementById('adv-rating-lbl-cf');
   const barCF = document.getElementById('adv-rating-bar-cf');
@@ -772,27 +734,22 @@ function drawLinearRatings() {
     return;
   }
 
-  // Codeforces
   const rCF = STATE.ratings.codeforces || 0;
   lblCF.textContent = rCF > 0 ? rCF : 'Unrated';
   setTimeout(() => { barCF.style.width = rCF > 0 ? Math.min(100, (rCF / 4000) * 100) + '%' : '0%'; }, 100);
 
-  // LeetCode
   const rLC = STATE.ratings.leetcode || 0;
   lblLC.textContent = rLC > 0 ? rLC : 'Unrated';
   setTimeout(() => { barLC.style.width = rLC > 0 ? Math.min(100, (rLC / 4000) * 100) + '%' : '0%'; }, 100);
 
-  // CodeChef
   const rCC = STATE.ratings.codechef || 0;
   lblCC.textContent = rCC > 0 ? rCC : 'Unrated';
   setTimeout(() => { barCC.style.width = rCC > 0 ? Math.min(100, (rCC / 3500) * 100) + '%' : '0%'; }, 100);
 }
 
 function setupChartToggles() {
-  // Deprecated since rating UI is now linear
 }
 
-// --- TOPIC BARS LIST RENDERER ---
 function renderTopicBars() {
   const container = document.getElementById('topic-bars-list');
   if (!container) return;
@@ -815,7 +772,6 @@ function renderTopicBars() {
     container.appendChild(row);
   });
 
-  // Trigger filling animation after DOM paint
   setTimeout(animateTopicBars, 100);
 }
 
@@ -827,7 +783,6 @@ function animateTopicBars() {
   });
 }
 
-// --- AI PERFORMANCE REVIEW TEXT ---
 function updateAIReviewText() {
   const el = document.getElementById('ai-performance-text');
   if (!el) return;
@@ -881,7 +836,6 @@ async function refreshAIReview() {
   }
 }
 
-// --- INTERVIEW READINESS GAUGE & STARS ---
 function renderReadinessGauge() {
   const stroke = document.getElementById('readiness-stroke');
   const textVal = document.getElementById('readiness-score-text');
@@ -890,17 +844,13 @@ function renderReadinessGauge() {
 
   const targetScore = STATE.connected ? STATE.readinessScore : 0;
   
-  // Animate circular stroke
-  // Circumference is 2 * PI * R = 2 * 3.14159 * 42 = 263.8
   const strokeLength = 263.8;
   const offset = strokeLength * (1 - targetScore / 100);
   
   stroke.style.strokeDashoffset = offset;
   
-  // Set Score numbers
   textVal.textContent = targetScore + "%";
 
-  // Set Company Stars
   renderCompanyStars('stars-google', STATE.connected ? 3 : 0);
   renderCompanyStars('stars-amazon', STATE.connected ? 4 : 0);
   renderCompanyStars('stars-microsoft', STATE.connected ? 3 : 0);
@@ -924,7 +874,6 @@ function renderCompanyStars(id, rating) {
   }
 }
 
-// --- DAILY PRACTICE PROBLEM CARD ---
 function renderDailyPractice() {
   const container = document.getElementById('practice-problems-list');
   if (!container) return;
@@ -962,7 +911,6 @@ function renderDailyPractice() {
       </div>
     `;
 
-    // Click handler to toggle problem completion
     item.addEventListener('click', () => {
       prob.completed = !prob.completed;
       item.classList.toggle('completed');
@@ -992,7 +940,6 @@ function updatePracticeProgress() {
   }
 }
 
-// --- COMPANY ROADMAP TIMELINE RENDERER ---
 async function renderCompanyRoadmap(company) {
   const container = document.getElementById('company-roadmap-timeline');
   const rStats = document.getElementById('roadmap-completion-lbl');
@@ -1036,7 +983,6 @@ async function renderCompanyRoadmap(company) {
         if (completed) stepEl.classList.add('completed');
         if (active) stepEl.classList.add('active');
 
-        // Build subproblems lists
         let problemsHtml = '';
         step.problems.forEach(prob => {
           problemsHtml += `
@@ -1065,17 +1011,14 @@ async function renderCompanyRoadmap(company) {
           </div>
         `;
 
-        // Click handler to toggle week milestones
         const checkBtn = stepEl.querySelector('.btn-timeline-check');
         checkBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           completions[weekIdx] = !completions[weekIdx];
           STATE.companyProgress[company] = completions;
           
-          // Re-render
           renderCompanyRoadmap(company);
           
-          // Update overall dashboard ratings slightly to show active feedback loops
           if (completions[weekIdx]) {
             STATE.readinessScore = Math.min(100, STATE.readinessScore + 3);
             showToast(`Week Milestone unlocked! Readiness score improved.`, "success");
@@ -1088,7 +1031,6 @@ async function renderCompanyRoadmap(company) {
         container.appendChild(stepEl);
       });
 
-      // Update text
       const compCount = completions.filter(Boolean).length;
       rStats.textContent = `${compCount}/4 Weeks Completed`;
     }
@@ -1098,7 +1040,6 @@ async function renderCompanyRoadmap(company) {
 }
 
 
-// --- AI CHAT MENTOR ENGINE ---
 function sendMentorGreeting() {
   const box = document.getElementById('chat-messages-box');
   if (!box) return;
@@ -1188,7 +1129,6 @@ function appendChatBubble(sender, text) {
   const icon = sender === 'mentor' ? '<i class="fa-solid fa-robot"></i>' : '<i class="fa-solid fa-user"></i>';
   const name = sender === 'mentor' ? 'AI Mentor' : 'You';
 
-  // Format link references and basic markdown lists in chat bubble content
   let formattedText = text
     .replace(/\n/g, '<br>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
@@ -1213,7 +1153,6 @@ function scrollToBottom() {
   }
 }
 
-// --- UTILITY TOAST NOTIFICATIONS ---
 function showToast(message, type = 'success') {
   const toast = document.getElementById('toast-notification');
   const tIcon = document.getElementById('toast-icon');
@@ -1241,7 +1180,6 @@ function showToast(message, type = 'success') {
   }, 4000);
 }
 
-// --- DYNAMIC AI GENERATORS ---
 async function fetchAIDynamicInsights() {
   const payload = {
     stats: {
@@ -1252,7 +1190,6 @@ async function fetchAIDynamicInsights() {
     }
   };
 
-  // 1. Fetch AI Alert for Advanced Analytics
   try {
     const alertRes = await fetch('http://localhost:5000/api/analytics/alert', {
       method: 'POST',
@@ -1268,7 +1205,6 @@ async function fetchAIDynamicInsights() {
     console.error("AI Alert Error", e);
   }
 
-  // 2. Fetch AI Practice Problems for AI Insights Tab
   try {
     const practiceRes = await fetch('http://localhost:5000/api/insights/practice', {
       method: 'POST',
@@ -1284,6 +1220,5 @@ async function fetchAIDynamicInsights() {
     console.error("AI Practice Gen Error", e);
   }
 
-  // 3. Automatically fetch the AI Review so the user doesn't have to click the button
   refreshAIReview();
 }

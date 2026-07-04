@@ -4,32 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CodeProfile AI - Unified Analytics & Learning Mentor</title>
-  <!-- SEO & Description -->
   <meta name="description" content="Aggregate coding profiles from LeetCode, Codeforces, GitHub, and more. Get AI-driven insights, interview readiness scoring, and custom roadmap plans.">
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Background Blobs for Visual Aesthetics -->
   <div class="bg-glow blob-1"></div>
   <div class="bg-glow blob-2"></div>
   <div class="bg-glow blob-3"></div>
 
-  <!-- Notification Banner -->
   <div id="toast-notification" class="toast hidden">
     <i id="toast-icon" class="fa-solid fa-circle-check"></i>
     <span id="toast-message">Profiles updated successfully!</span>
   </div>
 
   <div class="app-container">
-    <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="logo-icon">
@@ -76,9 +69,7 @@
 
     </aside>
 
-    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- Top header bar -->
       <header class="topbar">
         <div class="page-title-section">
           <h1 id="view-title">Dashboard Overview</h1>
@@ -92,12 +83,9 @@
         </div>
       </header>
 
-      <!-- View Containers -->
       <div class="content-body">
 
-        <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="view-panel active">
-          <!-- Connection form -->
           <div class="dashboard-grid grid-span-3">
             <div class="card glass-panel profile-connector-card">
               <div class="card-header">
@@ -135,7 +123,6 @@
             </div>
           </div>
 
-          <!-- Stats Summary Grid -->
           <div class="stats-summary-grid">
             <div class="card glass-panel stat-card">
               <div class="stat-icon-wrapper text-teal bg-teal-alpha">
@@ -182,9 +169,7 @@
             </div>
           </div>
 
-          <!-- Main Dashboard Analytics Row -->
           <div class="dashboard-analytics-row">
-            <!-- Github Heatmap -->
             <div class="card glass-panel heatmap-card">
               <div class="card-header justify-between">
                 <h3><i class="fa-regular fa-calendar-check text-teal"></i> Consistency Heatmap</h3>
@@ -200,7 +185,6 @@
               </div>
               <div class="heatmap-scroll-container">
                 <div class="heatmap-grid" id="consistency-heatmap">
-                  <!-- Generating squares in app.js -->
                 </div>
               </div>
               <div class="heatmap-footer">
@@ -208,7 +192,6 @@
               </div>
             </div>
 
-            <!-- Side Pie Chart / Breakdown -->
             <div class="card glass-panel chart-donut-card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-chart-bar text-purple"></i> Difficulty Breakdown</h3>
@@ -252,17 +235,13 @@
             </div>
           </div>
 
-          <!-- Bottom Row: Platform Breakdown cards -->
           <div class="platform-cards-row" id="platform-cards-container">
-            <!-- Dynamic platforms loaded in JS -->
           </div>
         </section>
 
 
-        <!-- 2. ADVANCED ANALYTICS VIEW -->
         <section id="view-analytics" class="view-panel">
           <div class="analytics-layout-grid">
-            <!-- Left Side: Platform Rating Curves -->
             <div class="card glass-panel main-chart-card">
               <div class="card-header justify-between">
                 <div>
@@ -271,7 +250,6 @@
                 </div>
               </div>
               <div class="rating-linear-wrapper" style="padding: 1rem 1.5rem; margin-top: 1rem;">
-                <!-- Codeforces Rating Bar -->
                 <div class="rating-row" style="margin-bottom: 1.5rem;">
                   <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                     <span class="lbl"><i class="fa-solid fa-award" style="color: var(--codeforces); margin-right: 5px;"></i> Codeforces</span>
@@ -283,7 +261,6 @@
                   <div class="text-xs text-muted" style="text-align: right; margin-top: 4px;">Grandmaster: 2400+</div>
                 </div>
 
-                <!-- LeetCode Rating Bar -->
                 <div class="rating-row" style="margin-bottom: 1.5rem;">
                   <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                     <span class="lbl"><i class="fa-solid fa-code" style="color: var(--leetcode); margin-right: 5px;"></i> LeetCode</span>
@@ -295,7 +272,6 @@
                   <div class="text-xs text-muted" style="text-align: right; margin-top: 4px;">Guardian: 2150+</div>
                 </div>
 
-                <!-- CodeChef Rating Bar -->
                 <div class="rating-row" style="margin-bottom: 1.5rem;">
                   <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                     <span class="lbl"><i class="fa-solid fa-utensils" style="color: var(--codechef); margin-right: 5px;"></i> CodeChef</span>
@@ -309,13 +285,11 @@
               </div>
             </div>
 
-            <!-- Topic Analysis -->
             <div class="card glass-panel topic-analysis-card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-chart-column text-purple"></i> Topic Proficiency Analysis</h3>
               </div>
               <div class="topic-bars-container" id="topic-bars-list">
-                <!-- Generating bars with percentage scores dynamically -->
               </div>
               <div class="topic-insights-alert alert-box-info">
                 <i class="fa-solid fa-circle-exclamation text-teal"></i>
@@ -323,7 +297,6 @@
               </div>
             </div>
 
-            <!-- Contest Log and Platforms stats comparison table -->
             <div class="card glass-panel analytics-table-card grid-span-2">
               <div class="card-header">
                 <h3><i class="fa-solid fa-clock-rotate-left text-emerald"></i> Recent Contest History</h3>
@@ -341,7 +314,6 @@
                     </tr>
                   </thead>
                   <tbody id="contest-table-body">
-                    <!-- Loaded dynamically in app.js -->
                   </tbody>
                 </table>
               </div>
@@ -350,24 +322,20 @@
         </section>
 
 
-        <!-- 3. AI INSIGHTS VIEW -->
         <section id="view-ai-features" class="view-panel">
           <div class="ai-features-grid">
-            <!-- AI Performance Review Report -->
             <div class="card glass-panel ai-report-card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-robot text-teal"></i> AI Performance Review</h3>
                 <span class="badge badge-accent"><i class="fa-solid fa-sparkles"></i> AI Generated</span>
               </div>
               <div class="ai-report-body markdown-content" id="ai-performance-text">
-                <!-- Custom text based on status -->
               </div>
               <div class="ai-report-actions">
                 <button class="btn btn-secondary btn-sm" id="btn-regenerate-review"><i class="fa-solid fa-arrows-rotate"></i> Refresh Analysis</button>
               </div>
             </div>
 
-            <!-- Interview Readiness Scorecard -->
             <div class="card glass-panel interview-readiness-card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-bullseye text-orange"></i> Interview Readiness Score</h3>
@@ -385,39 +353,33 @@
                   <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
                     <span class="company-name"><i class="fa-brands fa-google text-red"></i> Google</span>
                     <div class="company-stars" id="stars-google">
-                      <!-- Stars injected via JS -->
                     </div>
                   </div>
                   <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
                     <span class="company-name"><i class="fa-brands fa-amazon text-orange"></i> Amazon</span>
                     <div class="company-stars" id="stars-amazon">
-                      <!-- Stars injected via JS -->
                     </div>
                   </div>
                   <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
                     <span class="company-name"><i class="fa-brands fa-microsoft text-blue"></i> Microsoft</span>
                     <div class="company-stars" id="stars-microsoft">
-                      <!-- Stars injected via JS -->
                     </div>
                   </div>
                   <div class="company-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; margin: 0.5rem auto;">
                     <span class="company-name"><i class="fa-solid fa-building text-success"></i> Service Companies</span>
                     <div class="company-stars" id="stars-tcs">
-                      <!-- Stars injected via JS -->
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Daily Practice Generator -->
             <div class="card glass-panel daily-practice-card">
               <div class="card-header justify-between">
                 <h3><i class="fa-solid fa-clipboard-list text-purple"></i> Daily Practice Problems</h3>
                 <span class="text-accent font-mono text-xs">Generated for Today</span>
               </div>
               <div class="practice-list" id="practice-problems-list">
-                <!-- Dynamic checkable tasks here -->
               </div>
               <div class="practice-footer">
                 <span class="progress-label" id="practice-progress-lbl">Completed: 0/5</span>
@@ -432,10 +394,8 @@
         </section>
 
 
-        <!-- 4. COMPANY PREP ROADMAP VIEW -->
         <section id="view-company-prep" class="view-panel">
           <div class="company-prep-layout">
-            <!-- Left Side: Company Selector Card -->
             <div class="card glass-panel company-selector-card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-building-user text-cyan"></i> Target Company Roadmap</h3>
@@ -475,7 +435,6 @@
               </div>
             </div>
 
-            <!-- Right Side: Vertical Timeline Roadmap -->
             <div class="card glass-panel company-roadmap-card">
               <div class="card-header justify-between">
                 <h3><i class="fa-solid fa-route text-purple"></i> Custom Learning Plan</h3>
@@ -484,17 +443,14 @@
                 </div>
               </div>
               <div class="roadmap-timeline" id="company-roadmap-timeline">
-                <!-- Dynamically populated timelines for each week in app.js -->
               </div>
             </div>
           </div>
         </section>
 
 
-        <!-- 5. AI CHAT MENTOR VIEW -->
         <section id="view-mentor-chat" class="view-panel">
           <div class="chat-mentor-layout">
-            <!-- Left Side Panel: Quick Advice Cards -->
             <div class="chat-history-sidebar">
               <div class="card glass-panel chat-help-card">
                 <div class="card-header">
@@ -519,7 +475,6 @@
                 </div>
               </div>
               
-              <!-- Mentor Bio Card -->
               <div class="card glass-panel mentor-bio-card">
                 <div class="mentor-avatar-glow">
                   <i class="fa-solid fa-robot"></i>
@@ -533,10 +488,8 @@
               </div>
             </div>
 
-            <!-- Right Side Panel: Main Chat Conversation -->
             <div class="card glass-panel chat-main-card">
               <div class="chat-messages-container" id="chat-messages-box">
-                <!-- Initial greeting loaded in JS -->
               </div>
               <div class="chat-input-area">
                 <div class="typing-indicator hidden" id="chat-typing-indicator">
@@ -558,7 +511,6 @@
     </main>
   </div>
 
-  <!-- JavaScript module -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
